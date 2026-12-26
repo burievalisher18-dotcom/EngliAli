@@ -17,6 +17,8 @@ let busy = false;
 
 http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x').pathname;
+  // the app asks permission first before sending the admin key header
+  if (req.method === 'OPTIONS') { res.writeHead(204, { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'x-admin-key' }); return res.end(); }
   if (req.method === 'GET' && url === '/version') return send(res, 200, meta());
   if (req.method === 'GET' && url === '/admin') return send(res, admin(req) ? 200 : 401, { ok: admin(req) });
   if (req.method === 'GET' && url === '/apk') {
